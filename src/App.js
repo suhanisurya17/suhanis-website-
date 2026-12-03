@@ -827,7 +827,6 @@ function App() {
         content={
           <div>
             <ul style={{ paddingLeft: "16px", margin: 0, textAlign: "left", lineHeight: "1.4" }}>
-              <li>SusuBot AI chat (coming back soon!)</li>
               <li>Dark mode theme option</li>
               <li>More projects and portfolio items</li>
               <li>Mobile responsiveness improvements</li>

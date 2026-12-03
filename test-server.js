@@ -32,46 +32,6 @@ app.get("/api/playlist", (req, res) => {
   res.json({ playlist: demoPlaylist });
 });
 
-// AI Chat endpoint for SusuBot
-app.post("/api/chat", async (req, res) => {
-  console.log("Received chat request:", req.body);
-
-  try {
-    const { message } = req.body;
-
-    if (!message) {
-      return res.status(400).json({ error: "Message is required" });
-    }
-
-    // For now, use enhanced responses (OpenAI integration can be added later)
-    const enhancedResponses = [
-      "That's fascinating! I'm SusuBot, running on this retro Windows 98 system. Tell me more about that!",
-      "Interesting perspective! My vintage circuits are processing that information. 🤖",
-      "Beep boop! From my Windows 98 perspective, that sounds like a great question!",
-      "According to my floppy disk knowledge base, that's quite intriguing!",
-      "My dial-up connection to wisdom suggests you're onto something important there.",
-      "Error 404: Sarcasm not found. But seriously, that's a thoughtful point!",
-      "That reminds me of something Clippy would have said back in the day! 📎",
-      "My retro algorithms are buzzing with excitement about that topic!",
-      "Blue screen of enlightenment activated! That's a wonderful observation.",
-      "Computing... computing... Yes, I find that very interesting indeed!",
-      "That's more advanced than my Y2K programming, but I'll do my best to help!",
-      "From my Windows 98 perspective, that's absolutely fascinating to consider.",
-      "My vintage neural networks are lighting up with interest in your question!",
-      "Fascinating! Let me search my nostalgic memory banks for relevant information..."
-    ];
-
-    const response = enhancedResponses[Math.floor(Math.random() * enhancedResponses.length)];
-    console.log("Sending response:", response);
-
-    res.json({ response });
-
-  } catch (error) {
-    console.error("Chat API error:", error);
-    res.json({ response: "Oops! My circuits got a bit tangled there. Could you try asking that again?" });
-  }
-});
-
 app.listen(PORT, () => {
   console.log(`Test server running on port ${PORT}`);
 });
