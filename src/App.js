@@ -903,7 +903,7 @@ function App() {
 
         <div style={{ display: "flex", gap: "5px", marginLeft: "10px" }}>
           {Object.entries(windows).map(([key, w]) =>
-            w.visible && w.minimized && <TaskbarButton key={key} label={key === "designprojects" ? "Design Projects" : key === "camerareviews" ? "Camera Reviews" : key.charAt(0).toUpperCase() + key.slice(1)} onClick={() => toggleWindow(key, "minimized")} />
+            w.visible && w.minimized && <TaskbarButton key={key} label={key === "camerareviews" ? "Camera Reviews" : key.charAt(0).toUpperCase() + key.slice(1)} onClick={() => toggleWindow(key, "minimized")} />
           )}
         </div>
 
