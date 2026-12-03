@@ -8,6 +8,7 @@ function Home() {
     { icon: '🌐', label: 'JavaScript' },
     { icon: '🎨', label: 'HTML/CSS' },
     { icon: '🗄️', label: 'SQL' },
+    { icon: '⌨️', label: 'Typescript' },
   ];
 
   return (

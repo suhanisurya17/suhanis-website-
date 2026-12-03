@@ -1,134 +1,62 @@
 import React, { useEffect, useState } from "react";
 
-export default function Projects() {
-  const [repos, setRepos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedRepo, setSelectedRepo] = useState(null);
+const designProjects = [
+  {
+    id: "d1",
+    name: "Range Rover Assembly",
+    icon: "⚙️",
+    description: "Dynamic CAD assembly simulating the mechanical systems of a Range Rover.",
+    details: "Built a visually detailed and mechanically accurate 3D assembly with over 14 parts. Presented through animated exploded views and rendered visuals to demonstrate mechanical interaction and assembly workflow.",
+    tags: ["SolidWorks", "CAD", "Mechanical Design"],
+    date: "2024-03-15",
+    images: ["/icons/designprojects-page/rangerover.png"],
+  },
+  {
+    id: "d2",
+    name: "Kettle Solidworks Part",
+    icon: "🔧",
+    description: "Parametric 3D model of a household kettle.",
+    details: "Designed a consumer kettle with sleek contours and intuitive usability. Focused on ergonomic comfort, sustainability, and efficient assembly. Modeled all components parametrically in SolidWorks and validated durability",
+    tags: ["SolidWorks", "Product Design", "Engineering"],
+    date: "2024-02-10",
+    images: ["/icons/designprojects-page/kettle.png"],
+  },
+  {
+    id: "d4",
+    name: "Kitchen Nova",
+    icon: "🏗️",
+    description: "Full-stack kitchen management web app built with React and MongoDB.",
+    details: "Developed a responsive web platform for organizing recipes, tracking ingredients, and managing kitchen tasks. Designed the interface in Figma with a focus on intuitive navigation and modern visuals. Integrated a MongoDB database for scalable data storage and implemented dynamic front-end interactions with React and RESTful APIs.",
+    tags: ["React", "MongoDB", "Figma", "Full-Stack Development", "UI/UX Design"],
+    date: "2023-12-08",
+    images: ["/icons/designprojects-page/kitchennova1.png"],
+  },
+  {
+    id: "d5",
+    name: "ChuteDry Pro",
+    icon: "🧺",
+    description: "Smart washer–dryer control interface concept designed in Figma.",
+    details: "Developed a connected appliance interface concept for efficient laundry management. Designed a modern mobile UI in Figma with intuitive controls for wash and dry cycles, real-time status tracking, and quick actions. Focused on enhancing user convenience, reducing interaction friction, and integrating IoT-inspired automation for next-gen home appliances.",
+    tags: ["Figma", "UI/UX Design", "Product Design", "Smart Home", "IoT"],
+    date: "2024-03-22",
+    images: ["/icons/designprojects-page/ChuteDryPro.png"],
+  },
+];
 
-  useEffect(() => {
-    fetch("https://api.github.com/users/suhanisurya17/repos?sort=updated&per_page=10")
-      .then((res) => res.json())
-      .then((data) => {
-        setRepos(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching repos:", err);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading) {
-    return (
-      <div style={loadingContainerStyle}>
-        <div style={loadingBoxStyle}>
-          <div style={{ fontSize: "14px", marginBottom: "10px" }}>⏳ Loading projects...</div>
-          <div style={{ fontSize: "10px", color: "#666" }}>Fetching from GitHub...</div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!repos.length) {
-    return (
-      <div style={loadingContainerStyle}>
-        <div style={errorBoxStyle}>
-          <div style={{ fontSize: "14px", marginBottom: "10px" }}>⚠️ No public repos found</div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div style={containerStyle}>
-      {/* Header */}
-      <div style={headerStyle}>
-        <div style={titleStyle}>📁 GitHub Projects</div>
-        <div style={subtitleStyle}>
-          {repos.length} repositories • <a href="https://github.com/suhanisurya17" target="_blank" rel="noopener noreferrer" style={linkStyle}>View on GitHub</a>
-        </div>
-      </div>
-
-      {/* Projects Grid */}
-      <div style={gridContainerStyle}>
-        {repos.map((repo) => (
-          <div
-            key={repo.id}
-            style={projectCardStyle}
-            onClick={() => setSelectedRepo(selectedRepo === repo.id ? null : repo.id)}
-          >
-            {/* Card Header */}
-            <div style={cardHeaderStyle}>
-              <div style={repoIconStyle}>📦</div>
-              <div style={{ flex: 1 }}>
-                <div style={repoNameStyle}>{repo.name}</div>
-                {/* <div style={repoVisibilityStyle}>
-                  {repo.private ? "🔒 Private" : "🌐 Public"}
-                </div> */}
-              </div>
-            </div>
-
-            {/* Description */}
-            <div style={descriptionStyle}>
-              {repo.description || "No description provided."}
-            </div>
-
-            {/* Stats Row */}
-            <div style={statsRowStyle}>
-              <div style={statItemStyle}>
-                {repo.language && (
-                  <>
-                    <span style={languageDotStyle(repo.language)}></span>
-                    <span>{repo.language}</span>
-                  </>
-                )}
-              </div>
-              {/* <div style={statItemStyle}>⭐ {repo.stargazers_count}</div>
-              <div style={statItemStyle}>🍴 {repo.forks_count}</div> */}
-            </div>
-
-            {/* Expanded Details */}
-            {selectedRepo === repo.id && (
-              <div style={expandedDetailsStyle}>
-                <div style={detailRowStyle}>
-                  <span style={detailLabelStyle}>Updated:</span>
-                  <span style={detailValueStyle}>
-                    {new Date(repo.updated_at).toLocaleDateString()}
-                  </span>
-                </div>
-                <div style={detailRowStyle}>
-                  <span style={detailLabelStyle}>Created:</span>
-                  <span style={detailValueStyle}>
-                    {new Date(repo.created_at).toLocaleDateString()}
-                  </span>
-                </div>
-                {repo.homepage && (
-                  <div style={detailRowStyle}>
-                    <span style={detailLabelStyle}>Website:</span>
-                    <a href={repo.homepage} target="_blank" rel="noopener noreferrer" style={homepageLinkStyle}>
-                      🔗 Visit
-                    </a>
-                  </div>
-                )}
-                <div style={{ textAlign: "center", marginTop: "8px" }}>
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={viewButtonStyle}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    View on GitHub →
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+// Only these repos (by exact GitHub repo name) are shown in the Code Projects
+// tab. Add/remove/reorder names here to control what appears — the list
+// order is the display order.
+const FEATURED_REPOS = [
+  "suhanis-website-",
+  "ELDA",
+  "KitchenNova",
+  "Cloakify",
+  "mini-flight-simulator",
+  "Just-Relax",
+  "compatibility-calculator",
+  "safesurf",
+  "personal-assistant",
+];
 
 // Language color mapping
 const getLanguageColor = (language) => {
@@ -147,148 +75,492 @@ const getLanguageColor = (language) => {
   return colors[language] || "#808080";
 };
 
-// Styles
+export default function Projects() {
+  const [activeTab, setActiveTab] = useState("code");
+  const [viewMode, setViewMode] = useState("list");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [repos, setRepos] = useState([]);
+  const [reposLoading, setReposLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://api.github.com/users/suhanisurya17/repos?sort=updated&per_page=100")
+      .then((res) => res.json())
+      .then((data) => {
+        setRepos(Array.isArray(data) ? data : []);
+        setReposLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching repos:", err);
+        setReposLoading(false);
+      });
+  }, []);
+
+  const codeProjects = FEATURED_REPOS.map((repoName) =>
+    repos.find((repo) => repo.name.toLowerCase() === repoName.toLowerCase())
+  )
+    .filter(Boolean)
+    .map((repo) => ({
+      id: `r${repo.id}`,
+      name: repo.name,
+      icon: "📦",
+      description: repo.description || "No description provided.",
+      details: `Primary language: ${repo.language || "N/A"}. Last updated ${new Date(repo.updated_at).toLocaleDateString()}, created ${new Date(repo.created_at).toLocaleDateString()}.`,
+      tags: repo.language ? [repo.language] : [],
+      date: repo.updated_at,
+      images: [],
+      link: repo.html_url,
+      homepage: repo.homepage,
+    }));
+
+  const projects = activeTab === "code" ? codeProjects : designProjects;
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setSelectedProject(null);
+  };
+
+  const handleProjectClick = (project) => {
+    if (selectedProject?.id === project.id) {
+      setSelectedProject(null);
+    } else {
+      setSelectedProject(project);
+    }
+  };
+
+  const handleProjectDoubleClick = (project) => {
+    setSelectedProject(project);
+  };
+
+  return (
+    <div style={containerStyle}>
+      <div style={tabBarStyle}>
+        <button
+          style={activeTab === "code" ? activeTabButtonStyle : tabButtonStyle}
+          onClick={() => handleTabChange("code")}
+        >
+          💻 Code Projects
+        </button>
+        <button
+          style={activeTab === "design" ? activeTabButtonStyle : tabButtonStyle}
+          onClick={() => handleTabChange("design")}
+        >
+          🎨 Design Projects
+        </button>
+      </div>
+
+      <div style={toolbarStyle}>
+        <button
+          style={toolbarButtonStyle}
+          onClick={() => setViewMode(viewMode === "list" ? "icons" : "list")}
+        >
+          {viewMode === "list" ? "🔲 Icons" : "📋 List"}
+        </button>
+        <div style={addressBarStyle}>
+          <span style={{ marginRight: "8px" }}>📍</span>
+          <span>My Computer \ Projects \ {activeTab === "code" ? "Code" : "Design"}</span>
+        </div>
+      </div>
+
+      <div style={mainContentStyle}>
+        <div style={fileExplorerStyle}>
+          <div style={explorerHeaderStyle}>
+            <span>Name</span>
+            <span>Type</span>
+            <span>Date Modified</span>
+          </div>
+
+          {activeTab === "code" && reposLoading ? (
+            <div style={emptyStateStyle}>⏳ Fetching from GitHub...</div>
+          ) : activeTab === "code" && !projects.length ? (
+            <div style={emptyStateStyle}>⚠️ No public repos found</div>
+          ) : viewMode === "list" ? (
+            <div style={listViewStyle}>
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  style={{
+                    ...fileItemStyle,
+                    backgroundColor: selectedProject?.id === project.id ? "#000080" : "white",
+                    color: selectedProject?.id === project.id ? "white" : "black",
+                  }}
+                  onClick={() => handleProjectClick(project)}
+                  onDoubleClick={() => handleProjectDoubleClick(project)}
+                >
+                  <div style={fileNameCellStyle}>
+                    <span style={{ fontSize: "16px", marginRight: "8px" }}>{project.icon}</span>
+                    <span>{project.name}</span>
+                  </div>
+                  <div style={fileTypeCellStyle}>
+                    {activeTab === "code" ? (
+                      <>
+                        {project.tags[0] && (
+                          <span style={languageDotStyle(project.tags[0])}></span>
+                        )}
+                        {project.tags[0] || "Repository"}
+                      </>
+                    ) : (
+                      "Design Project"
+                    )}
+                  </div>
+                  <div style={fileDateCellStyle}>{new Date(project.date).toLocaleDateString()}</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={iconViewStyle}>
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  style={{
+                    ...iconItemStyle,
+                    backgroundColor: selectedProject?.id === project.id ? "#000080" : "transparent",
+                    color: selectedProject?.id === project.id ? "white" : "black",
+                  }}
+                  onClick={() => handleProjectClick(project)}
+                  onDoubleClick={() => handleProjectDoubleClick(project)}
+                >
+                  <div style={iconLargeStyle}>{project.icon}</div>
+                  <div style={iconLabelStyle}>{project.name}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {selectedProject && (
+          <div style={detailsPanelStyle}>
+            <div style={detailsHeaderStyle}>
+              <span style={{ fontSize: "20px", marginRight: "8px" }}>{selectedProject.icon}</span>
+              <span style={{ fontWeight: "bold", fontSize: "12px" }}>{selectedProject.name}</span>
+            </div>
+
+            <div style={detailsContentStyle}>
+              <div style={detailsSectionStyle}>
+                <div style={detailsLabelStyle}>Description:</div>
+                <div style={detailsValueStyle}>{selectedProject.description}</div>
+              </div>
+
+              <div style={detailsSectionStyle}>
+                <div style={detailsLabelStyle}>Details:</div>
+                <div style={detailsValueStyle}>{selectedProject.details}</div>
+              </div>
+
+              {selectedProject.tags.length > 0 && (
+                <div style={detailsSectionStyle}>
+                  <div style={detailsLabelStyle}>Tags:</div>
+                  <div style={tagsContainerStyle}>
+                    {selectedProject.tags.map((tag, index) => (
+                      <span key={index} style={tagStyle}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div style={detailsSectionStyle}>
+                <div style={detailsLabelStyle}>Date:</div>
+                <div style={detailsValueStyle}>{new Date(selectedProject.date).toLocaleDateString()}</div>
+              </div>
+
+              {selectedProject.images && selectedProject.images.length > 0 && (
+                <div style={previewSectionStyle}>
+                  <div style={detailsLabelStyle}>Preview:</div>
+                  <div style={previewImageContainerStyle}>
+                    {selectedProject.images.map((media, index) => {
+                      const isVideo = media.endsWith('.mp4') || media.endsWith('.webm') || media.endsWith('.mov');
+                      return isVideo ? (
+                        <video key={index} controls style={previewImageStyle}>
+                          <source src={media} type={`video/${media.split('.').pop()}`} />
+                          Your browser does not support the video tag.
+                        </video>
+                      ) : (
+                        <img
+                          key={index}
+                          src={media}
+                          alt={`${selectedProject.name} preview ${index + 1}`}
+                          style={previewImageStyle}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {selectedProject.homepage && (
+                <div style={detailsSectionStyle}>
+                  <div style={detailsLabelStyle}>Website:</div>
+                  <a href={selectedProject.homepage} target="_blank" rel="noopener noreferrer" style={homepageLinkStyle}>
+                    🔗 Visit
+                  </a>
+                </div>
+              )}
+
+              {selectedProject.link ? (
+                <a
+                  href={selectedProject.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={openButtonStyle}
+                >
+                  View on GitHub →
+                </a>
+              ) : (
+                <button style={openButtonStyle}>Open Project</button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div style={statusBarStyle}>
+        <span>{projects.length} object(s)</span>
+        {selectedProject && <span style={{ marginLeft: "20px" }}>1 object(s) selected</span>}
+      </div>
+    </div>
+  );
+}
+
 const containerStyle = {
   fontFamily: "MS Sans Serif, sans-serif",
   fontSize: "11px",
   backgroundColor: "#C0C0C0",
   height: "100%",
-  overflow: "auto",
-  padding: "0",
+  display: "flex",
+  flexDirection: "column",
+  overflow: "hidden",
 };
 
-const loadingContainerStyle = {
+const tabBarStyle = {
   display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  height: "100%",
+  gap: "2px",
+  padding: "4px 4px 0 4px",
   backgroundColor: "#C0C0C0",
 };
 
-const loadingBoxStyle = {
-  backgroundColor: "white",
+const tabButtonStyle = {
+  padding: "4px 12px",
   border: "2px outset #C0C0C0",
-  padding: "20px",
-  textAlign: "center",
+  backgroundColor: "#C0C0C0",
+  cursor: "pointer",
   fontFamily: "MS Sans Serif, sans-serif",
+  fontSize: "11px",
+  borderBottom: "none",
+  position: "relative",
+  top: "2px",
 };
 
-const errorBoxStyle = {
-  ...loadingBoxStyle,
-  backgroundColor: "#FFFFCC",
-  border: "2px solid #808080",
+const activeTabButtonStyle = {
+  ...tabButtonStyle,
+  backgroundColor: "white",
+  fontWeight: "bold",
+  border: "2px outset #C0C0C0",
+  borderBottom: "2px solid white",
+  top: "0px",
+  zIndex: 1,
 };
 
-const headerStyle = {
+const toolbarStyle = {
+  backgroundColor: "#C0C0C0",
+  borderBottom: "2px groove #808080",
+  padding: "4px",
+  display: "flex",
+  alignItems: "center",
+  gap: "8px",
+};
+
+const toolbarButtonStyle = {
+  padding: "4px 8px",
+  border: "2px outset #C0C0C0",
+  backgroundColor: "#C0C0C0",
+  cursor: "pointer",
+  fontFamily: "MS Sans Serif, sans-serif",
+  fontSize: "10px",
+  fontWeight: "bold",
+};
+
+const addressBarStyle = {
+  flex: 1,
+  padding: "4px 8px",
   backgroundColor: "white",
   border: "2px inset #C0C0C0",
-  padding: "12px",
-  margin: "8px",
-  textAlign: "center",
+  fontSize: "11px",
+  display: "flex",
+  alignItems: "center",
 };
 
-const titleStyle = {
-  fontSize: "14px",
-  fontWeight: "bold",
-  color: "#000080",
-  marginBottom: "4px",
-};
-
-const subtitleStyle = {
-  fontSize: "10px",
-  color: "#666",
-};
-
-const linkStyle = {
-  color: "#000080",
-  textDecoration: "underline",
-};
-
-const gridContainerStyle = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-  gap: "12px",
-  padding: "8px",
-};
-
-const projectCardStyle = {
+const mainContentStyle = {
+  flex: 1,
+  display: "flex",
+  overflow: "hidden",
   backgroundColor: "white",
-  border: "2px outset #C0C0C0",
-  padding: "10px",
-  cursor: "pointer",
-  transition: "all 0.1s ease",
+  margin: "2px",
+  border: "2px inset #C0C0C0",
 };
 
-const cardHeaderStyle = {
+const fileExplorerStyle = {
+  flex: 1,
   display: "flex",
-  alignItems: "flex-start",
-  gap: "8px",
-  marginBottom: "8px",
+  flexDirection: "column",
+  borderRight: "2px solid #808080",
+  overflow: "auto",
 };
 
-const repoIconStyle = {
-  fontSize: "20px",
-  lineHeight: 1,
-};
-
-const repoNameStyle = {
-  fontSize: "12px",
+const explorerHeaderStyle = {
+  display: "grid",
+  gridTemplateColumns: "2fr 1fr 1fr",
+  padding: "4px 8px",
+  backgroundColor: "#C0C0C0",
+  borderBottom: "2px groove #808080",
   fontWeight: "bold",
-  color: "#000080",
-  wordBreak: "break-word",
+  fontSize: "11px",
 };
 
-const descriptionStyle = {
-  fontSize: "10px",
-  color: "#333",
-  lineHeight: "1.4",
-  marginBottom: "8px",
-  minHeight: "32px",
+const listViewStyle = {
+  flex: 1,
+  overflow: "auto",
 };
 
-const statsRowStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  fontSize: "10px",
+const emptyStateStyle = {
+  padding: "20px",
+  textAlign: "center",
+  fontSize: "11px",
   color: "#666",
-  borderTop: "1px solid #C0C0C0",
-  paddingTop: "6px",
 };
 
-const statItemStyle = {
+const fileItemStyle = {
+  display: "grid",
+  gridTemplateColumns: "2fr 1fr 1fr",
+  padding: "4px 8px",
+  cursor: "pointer",
+  borderBottom: "1px solid #E0E0E0",
+  alignItems: "center",
+};
+
+const fileNameCellStyle = {
+  display: "flex",
+  alignItems: "center",
+};
+
+const fileTypeCellStyle = {
+  fontSize: "10px",
   display: "flex",
   alignItems: "center",
   gap: "4px",
 };
 
+const fileDateCellStyle = {
+  fontSize: "10px",
+};
+
+const iconViewStyle = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))",
+  gap: "16px",
+  padding: "16px",
+  overflow: "auto",
+};
+
+const iconItemStyle = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  padding: "8px",
+  cursor: "pointer",
+  textAlign: "center",
+  borderRadius: "2px",
+};
+
+const iconLargeStyle = {
+  fontSize: "32px",
+  marginBottom: "4px",
+};
+
+const iconLabelStyle = {
+  fontSize: "10px",
+  wordBreak: "break-word",
+};
+
 const languageDotStyle = (language) => ({
   display: "inline-block",
-  width: "10px",
-  height: "10px",
+  width: "8px",
+  height: "8px",
   borderRadius: "50%",
   backgroundColor: getLanguageColor(language),
 });
 
-const expandedDetailsStyle = {
-  marginTop: "8px",
-  paddingTop: "8px",
-  borderTop: "1px solid #C0C0C0",
-  fontSize: "10px",
-};
-
-const detailRowStyle = {
+const detailsPanelStyle = {
+  width: "300px",
+  backgroundColor: "#C0C0C0",
+  padding: "8px",
+  overflow: "auto",
   display: "flex",
-  justifyContent: "space-between",
-  marginBottom: "4px",
+  flexDirection: "column",
 };
 
-const detailLabelStyle = {
+const detailsHeaderStyle = {
+  padding: "8px",
+  backgroundColor: "white",
+  border: "2px inset #C0C0C0",
+  marginBottom: "8px",
+  display: "flex",
+  alignItems: "center",
+};
+
+const detailsContentStyle = {
+  flex: 1,
+  overflow: "auto",
+};
+
+const detailsSectionStyle = {
+  marginBottom: "12px",
+  padding: "8px",
+  backgroundColor: "white",
+  border: "2px inset #C0C0C0",
+};
+
+const detailsLabelStyle = {
   fontWeight: "bold",
-  color: "#666",
+  marginBottom: "4px",
+  color: "#000080",
 };
 
-const detailValueStyle = {
-  color: "#333",
+const detailsValueStyle = {
+  fontSize: "10px",
+  lineHeight: "1.4",
+};
+
+const tagsContainerStyle = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "4px",
+  marginTop: "4px",
+};
+
+const tagStyle = {
+  padding: "2px 6px",
+  backgroundColor: "#000080",
+  color: "white",
+  fontSize: "9px",
+  border: "1px outset #C0C0C0",
+};
+
+const previewSectionStyle = {
+  marginBottom: "12px",
+  padding: "8px",
+  backgroundColor: "white",
+  border: "2px inset #C0C0C0",
+};
+
+const previewImageContainerStyle = {
+  marginTop: "8px",
+  display: "flex",
+  flexDirection: "column",
+  gap: "8px",
+};
+
+const previewImageStyle = {
+  width: "100%",
+  height: "auto",
+  border: "1px solid #808080",
 };
 
 const homepageLinkStyle = {
@@ -296,14 +568,28 @@ const homepageLinkStyle = {
   textDecoration: "underline",
 };
 
-const viewButtonStyle = {
-  display: "inline-block",
-  padding: "4px 12px",
+const openButtonStyle = {
+  display: "block",
+  width: "100%",
+  padding: "6px",
   border: "2px outset #C0C0C0",
   backgroundColor: "#C0C0C0",
+  cursor: "pointer",
+  fontFamily: "MS Sans Serif, sans-serif",
+  fontSize: "11px",
+  fontWeight: "bold",
+  marginTop: "8px",
+  textAlign: "center",
   color: "black",
   textDecoration: "none",
+  boxSizing: "border-box",
+};
+
+const statusBarStyle = {
+  padding: "4px 8px",
+  backgroundColor: "#C0C0C0",
+  borderTop: "2px groove #808080",
   fontSize: "10px",
-  fontWeight: "bold",
-  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
 };

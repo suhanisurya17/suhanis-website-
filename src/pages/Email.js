@@ -7,6 +7,8 @@ export default function Email() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const win98ButtonStyle = {
     padding: "4px 12px",
@@ -271,13 +273,54 @@ export default function Email() {
                   ></textarea>
                 </div>
 
+                {error && (
+                  <div style={{ color: "red", fontSize: "11px", border: "1px solid red", padding: "4px 8px", backgroundColor: "#fff0f0" }}>
+                    ⚠️ {error}
+                  </div>
+                )}
+
                 <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     style={win98ButtonStyle}
-                    onClick={() => setSent(true)}
+                    disabled={sending}
+                    onClick={async () => {
+                      if (!name || !email || !message) {
+                        setError("Please fill in all required fields.");
+                        return;
+                      }
+                      setSending(true);
+                      setError("");
+                      try {
+                        const res = await fetch("https://api.web3forms.com/submit", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            access_key: "5dd02bdb-120b-4957-a117-861f62727bc3",
+                            name,
+                            email,
+                            subject: subject || "(no subject)",
+                            message,
+                          }),
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                          setSent(true);
+                          setName("");
+                          setEmail("");
+                          setSubject("");
+                          setMessage("");
+                        } else {
+                          setError("Failed to send. Please try again.");
+                        }
+                      } catch {
+                        setError("Network error. Please try again.");
+                      } finally {
+                        setSending(false);
+                      }
+                    }}
                   >
-                    📤 Send
+                    {sending ? "⏳ Sending..." : "📤 Send"}
                   </button>
                   <button 
                     type="button" 

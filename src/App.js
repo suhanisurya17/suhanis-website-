@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
-import DesignProjects from "./pages/DesignProjects";
 import Resume from "./pages/Resume";
 import Music from "./pages/Music";
 import Photos from "./pages/Photos";
@@ -229,7 +228,6 @@ function App() {
     home: { visible: false, minimized: false, maximized: false, top: 100, left: 100, zIndex: 10 },
     about: { visible: false, minimized: false, maximized: false, top: 120, left: 150, zIndex: 10 },
     projects: { visible: false, minimized: false, maximized: false, top: 140, left: 200, zIndex: 10 },
-    designprojects: { visible: false, minimized: false, maximized: false, top: 160, left: 250, zIndex: 10 },
     experience: { visible: false, minimized: false, maximized: false, top: 180, left: 300, zIndex: 10 },
     resume: { visible: false, minimized: false, maximized: false, top: 200, left: 350, zIndex: 10 },
     music: { visible: false, minimized: false, maximized: false, top: 220, left: 400, zIndex: 10 },
@@ -428,8 +426,6 @@ function App() {
           <span>
             {key === "welcome"
               ? "Windows 98"
-              : key === "designprojects"
-              ? "Design Projects"
               : key === "camerareviews"
               ? "Camera Reviews"
               : key.charAt(0).toUpperCase() + key.slice(1)}
@@ -852,8 +848,7 @@ function App() {
       <div style={iconContainerStyle}>
         <DesktopIcon label="Home" icon="/icons/about_me.png" onClick={() => toggleWindow("home", "visible")} />
         <DesktopIcon label="About" icon="/icons/projects.png" onClick={() => toggleWindow("about", "visible")} />
-        <DesktopIcon label="Projects" icon="/icons/file.png" onClick={() => toggleWindow("projects", "visible")} />
-        <DesktopIcon label="Design Projects" icon="/icons/projects.png" onClick={() => toggleWindow("designprojects", "visible")} />
+        <DesktopIcon label="Projects" icon="/icons/notepad.png" onClick={() => toggleWindow("projects", "visible")} />
         <DesktopIcon label="Experience" icon="/icons/file.png" onClick={() => toggleWindow("experience", "visible")} />
         <DesktopIcon label="Resume" icon="/icons/resume.png" onClick={() => toggleWindow("resume", "visible")} />
         <DesktopIcon label="Music" icon="/icons/music.png" onClick={() => toggleWindow("music", "visible")} />
@@ -868,7 +863,6 @@ function App() {
       {renderWindow("home", Home)}
       {renderWindow("about", About)}
       {renderWindow("projects", Projects)}
-      {renderWindow("designprojects", DesignProjects)}
       {renderWindow("experience", Experience)}
       {renderWindow("resume", Resume)}
       {renderWindow("music", Music)}
@@ -891,7 +885,7 @@ function App() {
           </button>
           {startMenuOpen && (
             <div style={startMenuStyle}>
-              {["home", "about", "projects", "designprojects", "experience", "resume", "music", "photos", "camerareviews", "email", "stocks", "paint"].map(key => (
+              {["home", "about", "projects", "experience", "resume", "music", "photos", "camerareviews", "email", "stocks", "paint"].map(key => (
                 <div
                   key={key}
                   style={startMenuItem}
@@ -900,7 +894,7 @@ function App() {
                     setStartMenuOpen(false);
                   }}
                 >
-                  { key === "designprojects" ? "Design Projects" : key === "camerareviews" ? "Camera Reviews" : key.charAt(0).toUpperCase() + key.slice(1)}
+                  { key === "camerareviews" ? "Camera Reviews" : key.charAt(0).toUpperCase() + key.slice(1)}
                 </div>
               ))}
             </div>
